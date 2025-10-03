@@ -1,0 +1,169 @@
+---
+
+---
+
+<div class="calculadora--outer">
+  <div class="calculadora">
+    <section id="grid">
+      <input id="screen" readonly class="calculadora--inner" />
+    </section>
+    <button id="Clear" class="calculadora--inner" onclick="clearScreen()"
+      >C</button
+    >
+    <button id="7" class="calculadora--inner" onclick="addToScreen(id)"
+      >7</button
+    >
+    <button id="8" class="calculadora--inner" onclick="addToScreen(id)"
+      >8</button
+    >
+    <button id="9" class="calculadora--inner" onclick="addToScreen(id)"
+      >9</button
+    >
+    <button id="/" class="calculadora--inner" onclick="addToScreen(id)"
+      >/</button
+    >
+    <button id="4" class="calculadora--inner" onclick="addToScreen(id)"
+      >4</button
+    >
+    <button id="5" class="calculadora--inner" onclick="addToScreen(id)"
+      >5</button
+    >
+    <button id="6" class="calculadora--inner" onclick="addToScreen(id)"
+      >6</button
+    >
+    <button id="*" class="calculadora--inner" onclick="addToScreen(id)"
+      >*</button
+    >
+    <button id="1" class="calculadora--inner" onclick="addToScreen(id)"
+      >1</button
+    >
+    <button id="2" class="calculadora--inner" onclick="addToScreen(id)"
+      >2</button
+    >
+    <button id="3" class="calculadora--inner" onclick="addToScreen(id)"
+      >3</button
+    >
+    <button id="-" class="calculadora--inner" onclick="addToScreen(id)"
+      >-</button
+    >
+    <button id="." class="calculadora--inner" onclick="addToScreen(id)"
+      >.</button
+    >
+    <button id="0" class="calculadora--inner" onclick="addToScreen(id)"
+      >0</button
+    >
+    <button id="=" class="calculadora--inner" onclick="calculateScreen()"
+      >=</button
+    >
+    <button id="+" class="calculadora--inner" onclick="addToScreen(id)"
+      >+</button
+    >
+  </div>
+</div>
+
+<script is:inline>
+  const screen = document.getElementById("screen");
+
+  var addToScreen = function (button) {
+    screen.value += button;
+  };
+
+  var clearScreen = function () {
+    screen.value = "";
+  };
+
+  var calculateScreen = function () {
+    screen.value = eval(screen.value).toFixed(2);
+  };
+</script>
+
+<style>
+  body {
+    background: black;
+  }
+
+  .calculadora--outer {
+    display: flex;
+    align-self: center;
+    justify-content: space-around;
+    align-items: center;
+    background-color: rgb(151, 21, 129);
+    border-radius: 15px;
+  }
+
+  .calculadora {
+    display: flex;
+    background-color: rgb(0, 204, 255);
+    /* min-width: 100px;
+    max-width: 600px; */
+    min-height: 400px;
+    max-height: 600px;
+    border-radius: 10px;
+    border: 100px;
+    margin: 10px;
+    padding: 20px;
+  }
+
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    grid-gap: 10px;
+  }
+
+  .calculadora--inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgb(255, 255, 255);
+    border-radius: 15px;
+    min-width: 50px;
+    font-weight: bold;
+    border-style: none;
+
+    /* TEXTBOX */
+    &:nth-child(1) {
+      grid-row: 1/2;
+      grid-column: 1/4;
+    }
+
+    &:not(label) {
+      transition-duration: 0.3s;
+    }
+
+    &:not(label):hover {
+      background-color: rgb(255, 100, 230);
+      color: black;
+    }
+
+    &:nth-child(2):hover {
+      background-color: red;
+      color: white;
+    }
+
+    &:nth-child(6):hover {
+      background-color: chartreuse;
+      color: black;
+    }
+
+    &:nth-child(10):hover {
+      background-color: chartreuse;
+      color: black;
+    }
+
+    &:nth-child(14):hover {
+      background-color: chartreuse;
+      color: black;
+    }
+
+    &:nth-child(17):hover {
+      background-color: rgb(0, 0, 255);
+      color: white;
+    }
+
+    &:nth-child(18):hover {
+      background-color: chartreuse;
+      color: black;
+    }
+  }
+</style>

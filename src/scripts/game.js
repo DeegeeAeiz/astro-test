@@ -165,3 +165,8 @@ runButton.addEventListener("click", () => {
   startGame();
   runButton.disabled = true;
 });
+
+const changeButton = document.getElementById("changeButton");
+changeButton.addEventListener("click", () => {
+  window.location.href = "calc";
+});
